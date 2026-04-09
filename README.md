@@ -6,11 +6,17 @@ Aktualnie obsługiwany format:
 - `FA (3)`
 
 Publiczne API:
-- `xml_to_pdf(xml: str | bytes | file-like, *, nr_ksef: str | None = None, qr_blocks: list[QrCodeBlock] | None = None) -> bytes`
+- `xml_to_pdf(xml: str | bytes | file-like, *, nr_ksef: str | None = None, header_subtitle: str | None = None, qr_blocks: list[QrCodeBlock] | None = None) -> bytes`
 
 ## Instalacja
 
 W innej aplikacji, np. Django, najprościej dodać bibliotekę jako zależność z lokalnej ścieżki albo z repo.
+
+Przykład z publicznego repo GitHub:
+
+```bash
+pip install git+https://github.com/piotr-grzelka/ksef-pdf-generator.git
+```
 
 Przykład lokalnie:
 
@@ -19,6 +25,12 @@ pip install /sciezka/do/ksef-pdf-generator
 ```
 
 Przykład z `requirements.txt`:
+
+```txt
+git+https://github.com/piotr-grzelka/ksef-pdf-generator.git
+```
+
+Przykład z `requirements.txt` dla lokalnej ścieżki:
 
 ```txt
 ksef-pdf-generator @ file:///sciezka/do/ksef-pdf-generator
@@ -41,6 +53,7 @@ def invoice_pdf_view(request):
     pdf_bytes = xml_to_pdf(
         xml_bytes,
         nr_ksef="7792467259-20260405-A298CDC00003-F4",
+        header_subtitle="DUPLIKAT / egzemplarz testowy",
     )
 
     response = HttpResponse(pdf_bytes, content_type="application/pdf")
@@ -65,6 +78,7 @@ from ksef_pdf import QrCodeBlock, xml_to_pdf
 pdf_bytes = xml_to_pdf(
     xml_bytes,
     nr_ksef="7792467259-20260405-A298CDC00003-F4",
+    header_subtitle="DUPLIKAT / egzemplarz testowy",
     qr_blocks=[
         QrCodeBlock(
             title="Sprawdź, czy Twoja faktura znajduje się w KSeF!",
@@ -76,6 +90,8 @@ pdf_bytes = xml_to_pdf(
     ],
 )
 ```
+
+`header_subtitle` pozwala wstawić dowolny tekst pod nagłówkiem `Krajowy System e-Faktur`, np. `DUPLIKAT`, `WERSJA TESTOWA` albo własny opis biznesowy.
 
 ## CLI
 

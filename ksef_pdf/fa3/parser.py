@@ -80,6 +80,7 @@ ADDITIONAL_PARTY_ROLE_LABELS = {
 def parse_fa3_invoice(
     root: ET.Element,
     nr_ksef: str | None = None,
+    header_subtitle: str | None = None,
     qr_blocks: list[QrCodeBlock] | None = None,
 ) -> Invoice:
     header = find_child(root, "Naglowek")
@@ -104,6 +105,7 @@ def parse_fa3_invoice(
         schema_code=schema_code,
         system_info=child_text(header, "SystemInfo"),
         nr_ksef=nr_ksef,
+        header_subtitle=header_subtitle,
         qr_blocks=list(qr_blocks or []),
         registers=[_parse_registry_record(item) for item in find_children(find_child(root, "Stopka"), "Rejestry")],
         footer_information=[_parse_footer_information(item) for item in find_children(find_child(root, "Stopka"), "Informacje")],

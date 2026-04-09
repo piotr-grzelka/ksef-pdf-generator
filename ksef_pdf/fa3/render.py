@@ -500,7 +500,14 @@ def _header_table(invoice: Invoice, styles: StyleSheet1) -> Table:
     invoice_kind = invoice.details.invoice_kind or "Faktura"
     nr_ksef = invoice.nr_ksef or "-"
 
-    left = Paragraph('Krajowy System <font color="#d64545">e</font>-Faktur', styles["KsefTitle"])
+    left = [Paragraph('Krajowy System <font color="#d64545">e</font>-Faktur', styles["KsefTitle"])]
+    if invoice.header_subtitle:
+        left.extend(
+            [
+                Spacer(1, 1.5 * mm),
+                Paragraph(_text(invoice.header_subtitle), styles["Value"]),
+            ]
+        )
     right = [
         Paragraph("Numer faktury:", styles["LabelRight"]),
         Paragraph(_text(invoice_number), styles["InvoiceNumberRight"]),

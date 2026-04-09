@@ -210,6 +210,7 @@ class Invoice:
     schema_code: str
     system_info: str | None
     nr_ksef: str | None
+    header_subtitle: str | None
     qr_blocks: list[QrCodeBlock]
     registers: list[RegistryRecord]
     footer_information: list[FooterInformation]
