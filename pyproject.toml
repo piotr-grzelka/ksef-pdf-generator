@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ksef-pdf-generator"
+version = "0.1.0"
+description = "Python library for generating KSeF invoice PDFs"
+requires-python = ">=3.13"
+dependencies = [
+  "font-roboto==0.0.1",
+  "pillow==12.2.0",
+  "reportlab==4.4.10",
+]
+
+[project.scripts]
+ksef-pdf = "ksef_pdf.cli:main"
+
+[tool.setuptools]
+packages = ["ksef_pdf", "ksef_pdf.fa3"]
